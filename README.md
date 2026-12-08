@@ -76,7 +76,17 @@ setting closely.
 python -m src.eda          # optional: data report -> outputs/eda/
 python -m src.features     # DINOv2 embeddings -> data/features/
 python -m src.make_folds   # pseudo-camera folds -> data/folds.csv
+python -m src.baseline     # linear probe -> submissions/lr_*.csv
 ```
+
+## Results (grouped 5-fold CV, macro F1)
+
+| Model | CV | Balanced assign | Public LB |
+|---|---|---|---|
+| DINOv2 ViT-B/14 frozen + LogReg (C=3) | 0.880 | 0.871 | — |
+
+Main confusions: `gazellegrants` → `impala` (148) and `gazellegrants` ↔
+`gazellethomsons`; `empty` is easy (982/1000).
 
 ## Layout
 
@@ -86,5 +96,7 @@ src/
 ├── dataset.py    # image loading (banner crop) and torch Dataset
 ├── eda.py        # image sizes, night ratio, sample grid -> outputs/eda/
 ├── features.py   # frozen backbone embeddings
-└── make_folds.py # pseudo-camera grouped CV folds
+├── make_folds.py # pseudo-camera grouped CV folds
+├── baseline.py   # logistic regression on frozen embeddings
+└── postprocess.py # balanced assignment, submission writer
 ```
