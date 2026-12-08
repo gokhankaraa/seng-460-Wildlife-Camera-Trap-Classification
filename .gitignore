@@ -1,0 +1,19 @@
+# Competition data must not be redistributed (see competition rules, section 4b)
+data/
+models/
+submissions/
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
