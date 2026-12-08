@@ -1,5 +1,6 @@
 """Shared paths, class list and device selection."""
 
+import os
 from pathlib import Path
 
 import torch
@@ -17,6 +18,9 @@ FOLDS_CSV = DATA_DIR / "folds.csv"
 MODELS_DIR = ROOT / "models"
 OUTPUTS_DIR = ROOT / "outputs"
 SUBMISSIONS_DIR = ROOT / "submissions"
+
+# Keep downloaded pretrained weights inside the (git-ignored) project folder.
+os.environ.setdefault("HF_HOME", str(MODELS_DIR / "hf_cache"))
 
 CLASSES = [
     "empty",

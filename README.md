@@ -49,12 +49,42 @@ folders are identical); only one copy is needed.
   brightness/contrast augmentation matters.
 - Animals are often small and far away; keep full resolution.
 - The same camera scene appears in many training images, so validation must
-  be grouped by camera (see step 3).
+  be grouped by camera (see below).
+
+## Validation
+
+Camera IDs are not available, so `src/make_folds.py` builds pseudo-camera
+groups: KMeans (k=400) on a scene descriptor (32×24 colour thumbnail +
+DINOv2 embedding), then `StratifiedGroupKFold` (5 folds).
+
+To check the split we compare, for every image, the similarity to its nearest
+training image (quantiles 10/25/50/75/90%):
+
+| | |
+|---|---|
+| test → train | 0.673 · 0.751 · 0.816 · 0.858 · 0.885 |
+| val → train fold, grouped (ours) | 0.660 · 0.747 · 0.809 · 0.850 · 0.881 |
+| val → train fold, random KFold | 0.702 · 0.779 · 0.835 · 0.879 · 0.917 |
+
+Random KFold leaves validation images closer to training data than the test
+set is, which would make CV optimistic; the grouped split matches the test
+setting closely.
+
+## Pipeline
+
+```bash
+python -m src.eda          # optional: data report -> outputs/eda/
+python -m src.features     # DINOv2 embeddings -> data/features/
+python -m src.make_folds   # pseudo-camera folds -> data/folds.csv
+```
 
 ## Layout
 
 ```
 src/
 ├── config.py     # paths, class list, device selection
-└── eda.py        # image sizes, night ratio, sample grid -> outputs/eda/
+├── dataset.py    # image loading (banner crop) and torch Dataset
+├── eda.py        # image sizes, night ratio, sample grid -> outputs/eda/
+├── features.py   # frozen backbone embeddings
+└── make_folds.py # pseudo-camera grouped CV folds
 ```
