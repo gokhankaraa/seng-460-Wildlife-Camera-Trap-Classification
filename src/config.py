@@ -38,3 +38,8 @@ def get_device() -> torch.device:
     if torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
+
+# Every image has a ~16 px camera banner (brand + timestamp) at the bottom.
+# Cropping it stops the model from learning camera/date shortcuts.
+IMG_HEIGHT, IMG_WIDTH = 288, 384
+BANNER_CROP_PX = 20

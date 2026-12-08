@@ -40,9 +40,21 @@ data/raw/
 The Kaggle zip contains the same images twice (`train/` and `test/` top-level
 folders are identical); only one copy is needed.
 
+## Data findings (`python -m src.eda`)
+
+- All images are 384×288. Each has a ~16 px banner at the bottom with the
+  camera brand and timestamp; we crop 20 px (`BANNER_CROP_PX`) so the model
+  cannot use brand/date as a shortcut.
+- Night (flash-lit, dark) images: 4.9% of train vs 11.6% of test, so strong
+  brightness/contrast augmentation matters.
+- Animals are often small and far away; keep full resolution.
+- The same camera scene appears in many training images, so validation must
+  be grouped by camera (see step 3).
+
 ## Layout
 
 ```
 src/
-└── config.py     # paths, class list, device selection
+├── config.py     # paths, class list, device selection
+└── eda.py        # image sizes, night ratio, sample grid -> outputs/eda/
 ```
